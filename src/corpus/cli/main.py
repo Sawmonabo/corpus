@@ -9,7 +9,7 @@ import json
 import os
 import sys
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any, NoReturn
 
 import typer
 
@@ -33,9 +33,7 @@ app = typer.Typer(
     add_completion=False,
 )
 
-_CATALOGS_DIR = (
-    Path(__file__).resolve().parents[3] / "catalogs"
-)
+_CATALOGS_DIR = Path(__file__).resolve().parents[3] / "catalogs"
 
 
 def _resolve_catalogs_dir() -> Path:
@@ -53,19 +51,16 @@ def _resolve_catalogs_dir() -> Path:
     return _CATALOGS_DIR
 
 
-def _emit(obj: object) -> None:
+def _emit(obj: Any) -> None:
     """Serialise a pydantic model or dict to stdout.
 
     :param obj: Object with a model_dump method or dict.
     """
-    if hasattr(obj, "model_dump"):
-        data = obj.model_dump()  # type: ignore[union-attr]
-    else:
-        data = obj
+    data = obj.model_dump() if hasattr(obj, "model_dump") else obj
     typer.echo(json.dumps(data))
 
 
-def _fail(message: str, fix: str = "") -> None:
+def _fail(message: str, fix: str = "") -> NoReturn:
     """Emit an error response and exit.
 
     :param message: Error message.
@@ -91,30 +86,19 @@ def _build_services(
     try:
         catalog = loader.load_by_name(catalog_name)
     except FileNotFoundError:
-        available = [
-            p.stem for p in loader.list_catalogs()
-        ]
+        available = [p.stem for p in loader.list_catalogs()]
         _fail(
             f"catalog not found: {catalog_name}",
-            fix=(
-                "available catalogs: "
-                + ", ".join(available)
-            )
+            fix=("available catalogs: " + ", ".join(available))
             if available
             else "no catalogs in catalogs/",
         )
         sys.exit(1)
 
     engine = EmbeddingEngine()
-    cache_dir = (
-        catalogs_dir / f".cache-{catalog_name}"
-    )
-    search_service = SearchService(
-        catalog, engine, cache_dir
-    )
-    rag_service = RagService(
-        catalog, engine, cache_dir
-    )
+    cache_dir = catalogs_dir / f".cache-{catalog_name}"
+    search_service = SearchService(catalog, engine, cache_dir)
+    rag_service = RagService(catalog, engine, cache_dir)
     return search_service, rag_service
 
 
@@ -152,9 +136,7 @@ def search(
             help="Number of results",
         ),
     ] = 5,
-    catalog: CatalogArg = (
-        "arxiv-vuln-catalog"
-    ),
+    catalog: CatalogArg = ("arxiv-vuln-catalog"),
 ) -> None:
     """Semantic search over papers."""
     search_service, _ = _build_services(catalog)
@@ -182,9 +164,7 @@ def rag(
             help="Papers to retrieve",
         ),
     ] = 5,
-    catalog: CatalogArg = (
-        "arxiv-vuln-catalog"
-    ),
+    catalog: CatalogArg = ("arxiv-vuln-catalog"),
 ) -> None:
     """Retrieve papers as LLM context block."""
     _, rag_service = _build_services(catalog)
@@ -215,15 +195,11 @@ def filter_cmd(
             help="Filter by category tag",
         ),
     ] = None,
-    catalog: CatalogArg = (
-        "arxiv-vuln-catalog"
-    ),
+    catalog: CatalogArg = ("arxiv-vuln-catalog"),
 ) -> None:
     """Filter papers by tier and/or category."""
     search_service, _ = _build_services(catalog)
-    result = search_service.filter_papers(
-        tier=tier, category=category
-    )
+    result = search_service.filter_papers(tier=tier, category=category)
     _emit(result)
 
 
@@ -233,9 +209,7 @@ def get(
         str,
         typer.Argument(help="Arxiv paper ID"),
     ],
-    catalog: CatalogArg = (
-        "arxiv-vuln-catalog"
-    ),
+    catalog: CatalogArg = ("arxiv-vuln-catalog"),
 ) -> None:
     """Get full paper details by arxiv ID."""
     catalogs_dir = _resolve_catalogs_dir()
@@ -247,17 +221,11 @@ def get(
         return
 
     paper = next(
-        (
-            p
-            for p in loaded_catalog.papers
-            if p.id == paper_id
-        ),
+        (p for p in loaded_catalog.papers if p.id == paper_id),
         None,
     )
     if paper is None:
-        available_ids = [
-            p.id for p in loaded_catalog.papers
-        ]
+        available_ids = [p.id for p in loaded_catalog.papers]
         response = ErrorResponse(
             error=f"paper not found: {paper_id}",
             available_ids=available_ids,
@@ -269,9 +237,7 @@ def get(
 
 @app.command(name="list")
 def list_cmd(
-    catalog: CatalogArg = (
-        "arxiv-vuln-catalog"
-    ),
+    catalog: CatalogArg = ("arxiv-vuln-catalog"),
 ) -> None:
     """List all papers with compact summaries."""
     catalogs_dir = _resolve_catalogs_dir()
@@ -282,10 +248,7 @@ def list_cmd(
         _fail(f"catalog not found: {catalog}")
         return
 
-    results = [
-        PaperSummary.from_paper(p)
-        for p in loaded_catalog.papers
-    ]
+    results = [PaperSummary.from_paper(p) for p in loaded_catalog.papers]
     tiers = loaded_catalog.taxonomy.get("tiers", {})
     response = ListResponse(
         count=len(results),
@@ -297,9 +260,7 @@ def list_cmd(
 
 @app.command()
 def gaps(
-    catalog: CatalogArg = (
-        "arxiv-vuln-catalog"
-    ),
+    catalog: CatalogArg = ("arxiv-vuln-catalog"),
 ) -> None:
     """Show identified research gaps."""
     catalogs_dir = _resolve_catalogs_dir()
@@ -310,18 +271,13 @@ def gaps(
         _fail(f"catalog not found: {catalog}")
         return
 
-    gap_list = [
-        g.model_dump()
-        for g in loaded_catalog.gaps_identified
-    ]
+    gap_list = [g.model_dump() for g in loaded_catalog.gaps_identified]
     _emit({"gaps": gap_list})
 
 
 @app.command()
 def patterns(
-    catalog: CatalogArg = (
-        "arxiv-vuln-catalog"
-    ),
+    catalog: CatalogArg = ("arxiv-vuln-catalog"),
 ) -> None:
     """Show agentic architecture patterns."""
     catalogs_dir = _resolve_catalogs_dir()
@@ -344,10 +300,7 @@ def catalogs() -> None:
     catalog_files = loader.list_catalogs()
     result = {
         "catalogs_dir": str(catalogs_dir),
-        "catalogs": [
-            {"name": p.stem, "path": str(p)}
-            for p in catalog_files
-        ],
+        "catalogs": [{"name": p.stem, "path": str(p)} for p in catalog_files],
     }
     _emit(result)
 

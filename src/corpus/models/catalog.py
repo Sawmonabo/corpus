@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, ConfigDict
 
-from corpus.models.paper import Paper
+if TYPE_CHECKING:
+    from corpus.models.paper import Paper
 
 
 class DateRange(BaseModel):
@@ -98,9 +99,7 @@ class CrossReferences(BaseModel):
 
     model_config = ConfigDict(frozen=True)
 
-    agentic_architecture_patterns: list[
-        ArchitecturePattern
-    ] = []
+    agentic_architecture_patterns: list[ArchitecturePattern] = []
     key_findings: list[KeyFinding] = []
 
 
@@ -120,6 +119,4 @@ class Catalog(BaseModel):
     taxonomy: dict[str, Any] = {}
     papers: list[Paper] = []
     gaps_identified: list[Gap] = []
-    cross_references: CrossReferences = (
-        CrossReferences()
-    )
+    cross_references: CrossReferences = CrossReferences()

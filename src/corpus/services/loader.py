@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from corpus.models.catalog import Catalog
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 class CatalogLoader:
@@ -36,10 +39,7 @@ class CatalogLoader:
         """
         if not self._data_dir.exists():
             return []
-        catalog_files = sorted(
-            self._data_dir.glob("*.json")
-        )
-        return catalog_files
+        return sorted(self._data_dir.glob("*.json"))
 
     def load(self, catalog_path: Path) -> Catalog:
         """Load and validate a single catalog file.
@@ -52,9 +52,7 @@ class CatalogLoader:
         if not catalog_path.exists():
             msg = f"catalog not found: {catalog_path}"
             raise FileNotFoundError(msg)
-        raw_text = catalog_path.read_text(
-            encoding="utf-8"
-        )
+        raw_text = catalog_path.read_text(encoding="utf-8")
         raw_data = json.loads(raw_text)
         return Catalog.model_validate(raw_data)
 

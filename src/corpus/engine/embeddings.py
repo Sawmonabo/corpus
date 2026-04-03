@@ -2,13 +2,17 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
-from numpy.typing import NDArray
 from sentence_transformers import SentenceTransformer
 
-from corpus.models.paper import Paper
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from numpy.typing import NDArray
+
+    from corpus.models.paper import Paper
 
 DEFAULT_MODEL = "all-MiniLM-L6-v2"
 
@@ -47,9 +51,7 @@ class EmbeddingEngine:
         :return: Loaded model instance.
         """
         if self._model is None:
-            self._model = SentenceTransformer(
-                self._model_name
-            )
+            self._model = SentenceTransformer(self._model_name)
         return self._model
 
     @staticmethod
@@ -119,17 +121,11 @@ class EmbeddingEngine:
         :raises FileNotFoundError: If cache is missing.
         """
         if not path.exists():
-            msg = (
-                f"embeddings cache not found: {path}"
-            )
+            msg = f"embeddings cache not found: {path}"
             raise FileNotFoundError(msg)
         data = np.load(path)
-        paper_ids: list[str] = (
-            data["paper_ids"].tolist()
-        )
-        embeddings: NDArray[np.float32] = data[
-            "embeddings"
-        ]
+        paper_ids: list[str] = data["paper_ids"].tolist()
+        embeddings: NDArray[np.float32] = data["embeddings"]
         return embeddings, paper_ids
 
     @staticmethod

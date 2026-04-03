@@ -2,14 +2,20 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 
-from corpus.engine.embeddings import EmbeddingEngine
-from corpus.models.catalog import Catalog
-from corpus.models.paper import Paper
 from corpus.models.results import RagPaper, RagResponse
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from corpus.engine.embeddings import (
+        EmbeddingEngine,
+    )
+    from corpus.models.catalog import Catalog
+    from corpus.models.paper import Paper
 
 
 class RagService:
@@ -73,17 +79,15 @@ class RagService:
         :return: Full RAG context response.
         :raises FileNotFoundError: If not embedded.
         """
-        corpus_embeddings, cached_ids = (
-            self._engine.load_cache(self.cache_path)
+        corpus_embeddings, cached_ids = self._engine.load_cache(
+            self.cache_path
         )
         query_embedding = self._engine.encode([query])
         scores = self._engine.cosine_similarity(
             query_embedding, corpus_embeddings
         )
 
-        ranked_indices = np.argsort(scores)[::-1][
-            :top_k
-        ]
+        ranked_indices = np.argsort(scores)[::-1][:top_k]
         rag_papers: list[RagPaper] = []
         for index in ranked_indices:
             paper_id = cached_ids[int(index)]

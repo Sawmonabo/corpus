@@ -153,6 +153,7 @@ major_version_zero = true
 
 [tool.codespell]
 skip = "*.lock,*.json,.git"
+ignore-words-list = "CrossReferences"
 check-filenames = true
 
 [tool.hatch.build]

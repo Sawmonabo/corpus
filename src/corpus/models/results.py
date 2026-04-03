@@ -2,12 +2,19 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, ConfigDict
 
-from corpus.models.catalog import CrossReferences, Gap
-from corpus.models.paper import Paper, PaperSummary
+if TYPE_CHECKING:
+    from corpus.models.catalog import (
+        CrossReferences,
+        Gap,
+    )
+    from corpus.models.paper import (
+        Paper,
+        PaperSummary,
+    )
 
 
 class SearchResponse(BaseModel):
@@ -82,9 +89,7 @@ class RagPaper(BaseModel):
             abstract=paper.abstract,
             key_results=paper.key_results,
             relevance_notes=paper.relevance_notes,
-            similarity_score=round(
-                similarity_score, 4
-            ),
+            similarity_score=round(similarity_score, 4),
         )
 
 

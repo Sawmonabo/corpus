@@ -2,18 +2,24 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import numpy as np
 
-from corpus.engine.embeddings import EmbeddingEngine
-from corpus.models.catalog import Catalog
 from corpus.models.paper import Paper, PaperSummary
 from corpus.models.results import (
     EmbedResponse,
     FilterResponse,
     SearchResponse,
 )
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from corpus.engine.embeddings import (
+        EmbeddingEngine,
+    )
+    from corpus.models.catalog import Catalog
 
 
 class SearchService:
@@ -71,12 +77,8 @@ class SearchService:
         paper_ids = [p.id for p in papers]
 
         embeddings = self._engine.encode(corpus)
-        self._cache_dir.mkdir(
-            parents=True, exist_ok=True
-        )
-        self._engine.save_cache(
-            self.cache_path, embeddings, paper_ids
-        )
+        self._cache_dir.mkdir(parents=True, exist_ok=True)
+        self._engine.save_cache(self.cache_path, embeddings, paper_ids)
 
         return EmbedResponse(
             status="ok",
@@ -98,17 +100,15 @@ class SearchService:
         :return: Ranked search results.
         :raises FileNotFoundError: If not embedded.
         """
-        corpus_embeddings, cached_ids = (
-            self._engine.load_cache(self.cache_path)
+        corpus_embeddings, cached_ids = self._engine.load_cache(
+            self.cache_path
         )
         query_embedding = self._engine.encode([query])
         scores = self._engine.cosine_similarity(
             query_embedding, corpus_embeddings
         )
 
-        ranked_indices = np.argsort(scores)[::-1][
-            :top_k
-        ]
+        ranked_indices = np.argsort(scores)[::-1][:top_k]
         results: list[PaperSummary] = []
         for index in ranked_indices:
             paper_id = cached_ids[int(index)]
@@ -139,20 +139,11 @@ class SearchService:
         """
         filtered = list(self._catalog.papers)
         if tier is not None:
-            filtered = [
-                p for p in filtered if p.tier == tier
-            ]
+            filtered = [p for p in filtered if p.tier == tier]
         if category is not None:
-            filtered = [
-                p
-                for p in filtered
-                if category in p.categories
-            ]
+            filtered = [p for p in filtered if category in p.categories]
 
-        results = [
-            PaperSummary.from_paper(p)
-            for p in filtered
-        ]
+        results = [PaperSummary.from_paper(p) for p in filtered]
         return FilterResponse(
             filters={
                 "tier": tier,
