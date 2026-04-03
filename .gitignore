@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Virtual environment
+.venv/
+venv/
+
+# UV
+uv.lock
+
+# Embedding caches (auto-generated, large binary)
+catalogs/.cache-*/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing / coverage
+.cache/
+.pytest_cache/
+htmlcov/
+.coverage
+*.lcov
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/
+
+# Env files
+.env
+.env.*

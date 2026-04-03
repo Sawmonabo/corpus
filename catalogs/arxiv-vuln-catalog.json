@@ -1,0 +1,573 @@
+{
+  "$schema": "arxiv-research-catalog/v1",
+  "metadata": {
+    "description": "Curated catalog of arxiv papers on agentic and foundation-model approaches to vulnerability management and detection. Covers SCA, DAST, SBOM analysis, traditional security assessment, and agentic security architectures.",
+    "source_categories": ["cs.SE", "cs.CR"],
+    "source_url_pattern": "https://arxiv.org/list/{category}/recent",
+    "date_range": {
+      "start": "2026-03-26",
+      "end": "2026-04-03"
+    },
+    "total_papers_scanned": 334,
+    "total_relevant_found": 28,
+    "created": "2026-04-02",
+    "created_by": "manual curation from arxiv cs.SE (169 papers) + cs.CR (165 papers) recent listings",
+    "search_terms": [
+      "agentic vulnerability detection",
+      "foundation models security",
+      "LLM vulnerability management",
+      "SCA",
+      "DAST",
+      "SBOM",
+      "software composition analysis",
+      "dynamic application security testing",
+      "supply chain security",
+      "automated security assessment"
+    ]
+  },
+  "taxonomy": {
+    "tiers": {
+      "tier_1": "Agentic systems — papers using multi-agent architectures or agentic workflows with foundation models for security tasks",
+      "tier_2": "Foundation model vuln detection — LLM/transformer-based detection without agentic architecture",
+      "tier_3": "Supply chain / SCA / SBOM adjacent — dependency analysis, package security, component verification",
+      "tier_4": "DAST / API security testing — dynamic analysis, fuzzing, runtime testing",
+      "tier_5": "Security benchmarks for agentic systems — evaluation frameworks for AI-driven security operations"
+    },
+    "categories": [
+      "agentic",
+      "sca",
+      "dast",
+      "sbom",
+      "sast",
+      "traditional_security_assessment",
+      "supply_chain",
+      "detection_engineering",
+      "penetration_testing",
+      "fuzzing",
+      "smart_contract",
+      "hardware_security",
+      "benchmark",
+      "survey",
+      "neuro_symbolic",
+      "rag",
+      "multi_agent",
+      "llm_evaluation"
+    ]
+  },
+  "papers": [
+    {
+      "id": "2604.00704",
+      "title": "AutoEG: Exploiting Known Third-Party Vulnerabilities in Black-Box Web Applications",
+      "url": "https://arxiv.org/abs/2604.00704",
+      "pdf": "https://arxiv.org/pdf/2604.00704",
+      "authors": ["Ruozhao Yang", "Mingfei Cheng", "Gelei Deng", "Junjie Wang", "Tianwei Zhang", "Xiaofei Xie"],
+      "submitted": "2026-04-01",
+      "tier": 1,
+      "categories": ["agentic", "sca", "dast", "multi_agent"],
+      "abstract": "A fully automated multi-agent framework for exploit generation targeting black-box web applications with known third-party component vulnerabilities. Two-phase approach: (1) extract vulnerability trigger logic from unstructured vulnerability data into reusable functions, (2) use these functions to refine exploits through iterative feedback with target applications. Evaluated across 104 real-world vulnerabilities with 29 attack objectives comprising 660 exploitation tasks and 55,440 exploit attempts. Achieved 82.41% average success rate, substantially outperforming state-of-the-art baselines whose best performance reaches only 32.88%.",
+      "key_results": {
+        "success_rate": 0.8241,
+        "baseline_best": 0.3288,
+        "tasks_evaluated": 660,
+        "exploit_attempts": 55440,
+        "vulns_tested": 104
+      },
+      "relevance_notes": "Directly addresses validating whether known CVEs in vendor/third-party components are exploitable in actual deployments. Bridges SCA (known vuln identification) with DAST (runtime exploitation validation). Multi-agent architecture with iterative refinement."
+    },
+    {
+      "id": "2603.26270",
+      "title": "Knowdit: Agentic Smart Contract Vulnerability Detection with Auditing Knowledge Summarization",
+      "url": "https://arxiv.org/abs/2603.26270",
+      "pdf": "https://arxiv.org/pdf/2603.26270",
+      "authors": ["Ziqiao Kong", "Wanxu Xia", "Chong Wang", "Yi Lu", "Pan Li", "Shaohua Li", "Zong Cao", "Yang Liu"],
+      "submitted": "2026-03-27",
+      "tier": 1,
+      "categories": ["agentic", "smart_contract", "multi_agent", "rag"],
+      "abstract": "Framework leveraging knowledge from historical security audits through an auditing knowledge graph linking DeFi concepts to vulnerability patterns. Multiple specialized agents work iteratively through specification creation, test harness development, fuzzing, and finding analysis using shared memory. Tested on 12 recent Code4rena projects with 75 known vulnerabilities. Detected all 14 high-severity cases and 77% of medium-severity ones with minimal false positives. Real-world application discovered 12 additional high-severity and 10 medium-severity previously unknown vulnerabilities.",
+      "key_results": {
+        "high_severity_recall": 1.0,
+        "medium_severity_recall": 0.77,
+        "new_high_severity_found": 12,
+        "new_medium_severity_found": 10,
+        "projects_tested": 12,
+        "known_vulns": 75
+      },
+      "relevance_notes": "Exemplar of agentic vuln detection. Multi-agent pipeline (spec -> harness -> fuzz -> analyze) with shared memory and knowledge graph. Demonstrates that domain knowledge injection via audit history significantly improves detection. Applicable pattern for building agentic security tools beyond smart contracts."
+    },
+    {
+      "id": "2603.27127",
+      "title": "Red-MIRROR: Agentic LLM-based Autonomous Penetration Testing with Reflective Verification and Knowledge-augmented Interaction",
+      "url": "https://arxiv.org/abs/2603.27127",
+      "pdf": "https://arxiv.org/pdf/2603.27127",
+      "authors": ["Tran Vy Khang", "Nguyen Dang Nguyen Khang", "Nghi Hoang Khoa", "Do Thi Thu Hien", "Van-Hau Pham", "Phan The Duy"],
+      "submitted": "2026-03-28",
+      "tier": 1,
+      "categories": ["agentic", "dast", "penetration_testing", "multi_agent", "rag"],
+      "abstract": "Multi-agent autonomous penetration testing system combining RAG for external knowledge augmentation, Shared Recurrent Memory Mechanism (SRMM) for persistent state management, and Dual-Phase Reflection for adaptive validation. Evaluated on XBOW benchmark and Vulhub CVEs. Achieves 86.0% overall success rate on XBOW (vs. PentestAgent 50.0%, AutoPT 46.0%, VulnBot 6.0%). 93.99% subtask completion rate indicating strong long-horizon reasoning and payload refinement capability.",
+      "key_results": {
+        "xbow_success_rate": 0.86,
+        "subtask_completion": 0.9399,
+        "vs_pentestagent": 0.50,
+        "vs_autopt": 0.46,
+        "vs_vulnbot": 0.06
+      },
+      "relevance_notes": "State-of-the-art agentic DAST/pentest system. The three-component architecture (RAG + shared memory + dual-phase reflection) is a reusable pattern. Massive improvement over prior agentic pentest tools. Directly applicable to automated web application security testing."
+    },
+    {
+      "id": "2604.01645",
+      "title": "Contextualizing Sink Knowledge for Java Vulnerability Discovery (GONDAR)",
+      "url": "https://arxiv.org/abs/2604.01645",
+      "pdf": "https://arxiv.org/pdf/2604.01645",
+      "authors": ["Fabian Fleischer", "Cen Zhang", "Joonun Jang", "Jeongin Cho", "Meng Xu", "Taesoo Kim"],
+      "submitted": "2026-04-02",
+      "tier": 1,
+      "categories": ["agentic", "fuzzing", "dast", "sast", "multi_agent"],
+      "abstract": "Sink-centric fuzzing framework leveraging sink API semantics for targeted Java vulnerability discovery. Identifies reachable and exploitable sink call sites through CWE-specific scanning and LLM-assisted static filtering. Two specialized agents collaborate with a coverage-guided fuzzer: an exploration agent generates inputs to reach target sites by solving path constraints, while an exploitation agent synthesizes proof-of-concept exploits. Discovered four times more vulnerabilities than Jazzer on real-world Java benchmarks. Integrated into OSS-CRS within The Linux Foundation's OpenSSF. Performed well in DARPA AI Cyber Challenge.",
+      "key_results": {
+        "vuln_improvement_vs_jazzer": "4x",
+        "deployment": "DARPA AI Cyber Challenge, OpenSSF OSS-CRS"
+      },
+      "relevance_notes": "Two-agent architecture (exploration + exploitation) collaborating with traditional fuzzer. Production-deployed (OpenSSF). Combines SAST-like sink identification with DAST-like fuzzing. Java-focused, which fills a gap left by C/C++-only tools."
+    },
+    {
+      "id": "2604.01442",
+      "title": "Fuzzing with Agents? Generators Are All You Need (Gentoo)",
+      "url": "https://arxiv.org/abs/2604.01442",
+      "pdf": "https://arxiv.org/pdf/2604.01442",
+      "authors": ["Vasudev Vikram", "Rohan Padhye"],
+      "submitted": "2026-04-01",
+      "tier": 1,
+      "categories": ["agentic", "fuzzing", "dast"],
+      "abstract": "LLM-based system that autonomously synthesizes domain-specific fuzzing input generators with terminal and source code access. Agent-synthesized generators achieved significantly higher branch coverage than human-written baselines on four of seven Java library benchmarks. Key finding: coverage guidance and mutation strategies are not statistically significantly beneficial for agent-synthesized generators, but remain significant for all human-written generators. Suggests structural logic encoded in agent-generated code reduces the necessity for traditional fuzzing approaches.",
+      "key_results": {
+        "coverage_vs_human": "significantly higher on 4/7 benchmarks",
+        "key_finding": "coverage guidance unnecessary for agent-generated generators"
+      },
+      "relevance_notes": "Paradigm shift in fuzzing: agents generate generators, potentially eliminating need for coverage-guided mutation. Implications for DAST tooling — could automate the most expertise-intensive part of fuzzing (writing good generators)."
+    },
+    {
+      "id": "2604.01977",
+      "title": "RuleForge: Automated Generation and Validation for Web Vulnerability Detection at Scale",
+      "url": "https://arxiv.org/abs/2604.01977",
+      "pdf": "https://arxiv.org/pdf/2604.01977",
+      "authors": ["Ayush Garg", "Sophia Hager", "Jacob Montiel", "Aditya Tiwari", "Michael Gentile", "Zach Reavis", "David Magnotti", "Wayne Fullen"],
+      "submitted": "2026-04-02",
+      "tier": 1,
+      "categories": ["agentic", "detection_engineering", "dast", "traditional_security_assessment"],
+      "abstract": "Automatically generates detection rules (JSON-based patterns identifying malicious HTTP requests) from structured Nuclei templates describing CVE specifics. LLM-as-a-judge validation approach assessing candidate rules on sensitivity and specificity dimensions, achieving 0.75 AUROC and reducing false positives by 67% versus synthetic testing alone. 5x5 generation strategy (five parallel candidates with five refinement iterations each) paired with continuous feedback. Extensions support rule generation from unstructured data and agentic workflows for multi-event detection. Addresses the bottleneck of 48K+ CVEs disclosed in 2025 vs. manual detection rule authoring capacity.",
+      "key_results": {
+        "auroc": 0.75,
+        "false_positive_reduction": 0.67,
+        "generation_strategy": "5x5 parallel candidates with refinement"
+      },
+      "relevance_notes": "Directly addresses CVE-to-detection rule bottleneck at scale. Agentic workflows for multi-event detection. Practical for WAF/IDS rule generation from CVE feeds. Complements SCA (identifies vuln) with detection (catches exploitation)."
+    },
+    {
+      "id": "2603.25930",
+      "title": "AVDA: Autonomous Vibe Detection Authoring for Cybersecurity",
+      "url": "https://arxiv.org/abs/2603.25930",
+      "pdf": "https://arxiv.org/pdf/2603.25930",
+      "authors": ["Fatih Bulut", "Carlo DePaolis", "Raghav Batta", "Anjali Mangal"],
+      "submitted": "2026-03-26",
+      "tier": 1,
+      "categories": ["agentic", "detection_engineering", "traditional_security_assessment"],
+      "abstract": "Uses Model Context Protocol (MCP) to integrate organizational knowledge (existing detections, telemetry schemas, coding standards) into AI-assisted cybersecurity detection authoring. Compared three approaches: Baseline, Sequential, and Agentic. Agentic workflows delivered 19% improvement in overall similarity score over Baseline. Sequential achieved 87% of Agentic quality at 40x lower token cost. Generated detections scored 99.4% on technique mapping and 95.9% on syntactic validity but only 8.9% on exclusion matching. Validated by security experts on 22 detections.",
+      "key_results": {
+        "agentic_improvement": 0.19,
+        "sequential_vs_agentic_quality": 0.87,
+        "sequential_cost_ratio": "40x lower",
+        "technique_mapping": 0.994,
+        "syntactic_validity": 0.959,
+        "exclusion_matching": 0.089
+      },
+      "relevance_notes": "MCP-based integration of organizational context into detection engineering. Compares cost/quality tradeoffs between agentic and sequential workflows. Low exclusion matching (8.9%) reveals a key weakness in LLM-generated detections — they catch threats but create false positives via missing exclusions."
+    },
+    {
+      "id": "2604.01127",
+      "title": "Multi-Agent LLM Governance for Safe Two-Timescale Reinforcement Learning in SDN-IoT Defense",
+      "url": "https://arxiv.org/abs/2604.01127",
+      "pdf": "https://arxiv.org/pdf/2604.01127",
+      "authors": ["Saeid Jamshidi", "Negar Shahabi", "Foutse Khomh", "Carol Fung", "Mohammad Hamdaqa"],
+      "submitted": "2026-04-01",
+      "tier": 1,
+      "categories": ["agentic", "multi_agent", "traditional_security_assessment"],
+      "abstract": "Separates fast and slow timescales for SDN-IoT defense: rapid per-switch PPO agents handle mitigation with safety constraints, while a multi-agent LLM governance engine generates machine-parsable updates to policy parameters. Validates policy changes through stress testing before deployment, ensuring auditable evolution without retraining RL agents. Results show 9.1% Macro-F1 improvement over PPO baselines and 36.8% reduction in worst-case degradation, with controller backlog peaks decreasing by 42.7% and policy convergence within five optimization cycles.",
+      "key_results": {
+        "f1_improvement": 0.091,
+        "worst_case_reduction": 0.368,
+        "backlog_reduction": 0.427,
+        "convergence_cycles": 5
+      },
+      "relevance_notes": "LLM governance over RL-based defense policies. Two-timescale architecture separating fast response from slow policy evolution. Stress-test validation before deployment is a useful safety pattern."
+    },
+    {
+      "id": "2604.01637",
+      "title": "SecLens: Role-specific Evaluation of LLMs for Security Vulnerability Detection",
+      "url": "https://arxiv.org/abs/2604.01637",
+      "pdf": "https://arxiv.org/pdf/2604.01637",
+      "authors": ["Subho Halder", "Siddharth Saxena", "Kashinath Kadaba Shrish", "Thiyagarajan M"],
+      "submitted": "2026-04-02",
+      "tier": 2,
+      "categories": ["llm_evaluation", "benchmark", "traditional_security_assessment"],
+      "abstract": "Multi-stakeholder evaluation framework (SecLens-R) with 35 dimensions grouped into 7 measurement categories. Defines five role-specific weighting profiles: CISO, Chief AI Officer, Security Researcher, Head of Engineering, and AI-as-Actor. Evaluates 12 frontier models on 406 tasks from 93 open-source projects covering 10 programming languages and 8 OWASP-aligned vulnerability categories. Evaluated in Code-in-Prompt (CIP) and Tool-Use (TU) settings. Decision Scores differ by as much as 31 points for the same model across stakeholder perspectives. Qwen3-Coder: A (76.3) under Head of Engineering but D (45.2) under CISO.",
+      "key_results": {
+        "models_evaluated": 12,
+        "tasks": 406,
+        "projects": 93,
+        "languages": 10,
+        "owasp_categories": 8,
+        "max_score_variance": 31
+      },
+      "relevance_notes": "Essential for model selection. Shows vuln detection is a multi-objective problem where model ranking depends on stakeholder priorities. The Tool-Use evaluation setting is directly relevant to agentic deployments."
+    },
+    {
+      "id": "2604.01583",
+      "title": "Assertain: Automated Security Assertion Generation Using Large Language Models",
+      "url": "https://arxiv.org/abs/2604.01583",
+      "pdf": "https://arxiv.org/pdf/2604.01583",
+      "authors": ["Shams Tarek", "Dipayan Saha", "Khan Thamid Hasan", "Sujan Kumar Saha", "Mark Tehranipoor", "Farimah Farahmandi"],
+      "submitted": "2026-04-02",
+      "tier": 2,
+      "categories": ["hardware_security", "traditional_security_assessment"],
+      "abstract": "Automated framework integrating RTL design analysis, CWE mapping, and threat model intelligence to generate security properties and executable SystemVerilog Assertions. Uses LLMs with self-reflection refinement for syntactic correctness and semantic consistency. Evaluated on 11 hardware designs, outperforms GPT-5 by 61.22% in correct assertion generation, 59.49% in unique CWE coverage, and 67.92% in architectural flaw detection.",
+      "key_results": {
+        "vs_gpt5_assertions": 0.6122,
+        "vs_gpt5_cwe_coverage": 0.5949,
+        "vs_gpt5_flaw_detection": 0.6792,
+        "designs_tested": 11
+      },
+      "relevance_notes": "Hardware security focus but the CWE mapping + threat model intelligence + self-reflection pattern is transferable to software security assertion generation."
+    },
+    {
+      "id": "2604.00112",
+      "title": "Efficient Software Vulnerability Detection Using Transformer-based Models",
+      "url": "https://arxiv.org/abs/2604.00112",
+      "pdf": "https://arxiv.org/pdf/2604.00112",
+      "authors": ["Sameer Shaik", "Zhen Huang", "Daniela Stan Raicu", "Jacob Furst"],
+      "submitted": "2026-03-31",
+      "tier": 2,
+      "categories": ["sast", "traditional_security_assessment"],
+      "abstract": "Fine-tunes DistilBERT, CodeBERT, and Gemma-2B on C/C++ program slices (API calls, array usage, pointer manipulation, arithmetic expressions) for vulnerability detection. DistilBERT (66M params) achieves 98.8% F1 on balanced 56K dataset, outperforming Gemma-2B (2.5B params, 96.9% F1) at 40x faster training and 20x lower memory. Demonstrates that data balancing and model efficiency matter more than model scale for this task.",
+      "key_results": {
+        "distilbert_f1": 0.988,
+        "codebert_f1": 0.961,
+        "gemma2b_f1": 0.969,
+        "distilbert_training_time_hours": 0.54,
+        "gemma2b_training_time_hours": 49.2,
+        "distilbert_gpu_memory_gb": 1.05,
+        "gemma2b_gpu_memory_gb": 40
+      },
+      "relevance_notes": "Demonstrates that lightweight transformers with good data engineering beat large models. Key takeaway: dataset quality > model scale for domain-specific detection. C/C++ only, binary classification only."
+    },
+    {
+      "id": "2603.29216",
+      "title": "Software Vulnerability Detection Using a Lightweight Graph Neural Network",
+      "url": "https://arxiv.org/abs/2603.29216",
+      "pdf": "https://arxiv.org/pdf/2603.29216",
+      "authors": ["Miles Farmer", "Ekincan Ufuktepe", "Anne Watson", "Hialo Muniz Carvalho", "Vadim Okun", "Zineb Maasaoui", "Kannappan Palaniappan"],
+      "submitted": "2026-03-28",
+      "tier": 2,
+      "categories": ["sast", "traditional_security_assessment"],
+      "abstract": "Lightweight GNN approach for software vulnerability detection. Focuses on graph-based code representations that capture structural relationships beyond sequential token patterns.",
+      "key_results": {},
+      "relevance_notes": "GNN alternative to transformer-based detection. Graph representations capture control/data flow structure that sequential models miss."
+    },
+    {
+      "id": "2603.28309",
+      "title": "VulnScout-C: A Lightweight Transformer for C Code Vulnerability Detection",
+      "url": "https://arxiv.org/abs/2603.28309",
+      "pdf": "https://arxiv.org/pdf/2603.28309",
+      "authors": ["Aymen Lassoued", "Nacef Mbarek", "Bechir Dardouri", "Bassem Ouni", "Qing Li", "Fakhri Karray"],
+      "submitted": "2026-03-28",
+      "tier": 2,
+      "categories": ["sast", "traditional_security_assessment"],
+      "abstract": "Lightweight transformer model specifically designed for C code vulnerability detection. Focuses on computational efficiency while maintaining detection accuracy.",
+      "key_results": {},
+      "relevance_notes": "Another lightweight transformer for C vuln detection, complementary to the DistilBERT paper (2604.00112). Compare approaches."
+    },
+    {
+      "id": "2603.26497",
+      "title": "Reentrancy Detection in the Age of LLMs",
+      "url": "https://arxiv.org/abs/2603.26497",
+      "pdf": "https://arxiv.org/pdf/2603.26497",
+      "authors": ["Dalila Ressi", "Alvise Spano", "Matteo Rizzo", "Lorenzo Benetollo", "Sabina Rossi"],
+      "submitted": "2026-03-27",
+      "tier": 2,
+      "categories": ["smart_contract", "traditional_security_assessment"],
+      "abstract": "Evaluates LLM capabilities for detecting reentrancy vulnerabilities in smart contracts. Compares LLM-based detection against traditional static analysis tools.",
+      "key_results": {},
+      "relevance_notes": "LLM vs. traditional tools for a specific, well-defined vulnerability class. Useful for understanding where LLMs add value vs. established static analyzers."
+    },
+    {
+      "id": "2603.28128",
+      "title": "ORACAL: A Robust and Explainable Multimodal Framework for Smart Contract Vulnerability Detection with Causal Graph Enrichment",
+      "url": "https://arxiv.org/abs/2603.28128",
+      "pdf": "https://arxiv.org/pdf/2603.28128",
+      "authors": ["Tran Duong Minh Dai", "Triet Huynh Minh Le", "M. Ali Babar", "Van-Hau Pham", "Phan The Duy"],
+      "submitted": "2026-03-30",
+      "tier": 2,
+      "categories": ["smart_contract", "rag", "neuro_symbolic", "traditional_security_assessment"],
+      "abstract": "Integrates Control Flow, Data Flow, and Call Graphs using heterogeneous multimodal approach. Enriches critical graph sections with domain expertise from RAG and LLMs. Employs causal mechanisms to distinguish genuine vulnerability signals from misleading patterns. Uses PGExplainer for interpretability. Achieves peak Macro F1 of 91.28% on primary benchmarks with adversarial robustness.",
+      "key_results": {
+        "macro_f1": 0.9128
+      },
+      "relevance_notes": "Combines GNN + RAG + LLM + causal reasoning. The causal enrichment approach is novel — distinguishes real signals from spurious correlations. Explainability via PGExplainer addresses the black-box problem in ML-based detection."
+    },
+    {
+      "id": "2603.27224",
+      "title": "Finding Memory Leaks in C/C++ Programs via Neuro-Symbolic Augmented Static Analysis",
+      "url": "https://arxiv.org/abs/2603.27224",
+      "pdf": "https://arxiv.org/pdf/2603.27224",
+      "authors": ["Huihui Huang", "Jieke Shi", "Bo Wang", "Zhou Yang", "David Lo"],
+      "submitted": "2026-03-28",
+      "tier": 2,
+      "categories": ["sast", "neuro_symbolic", "traditional_security_assessment"],
+      "abstract": "Neuro-symbolic approach combining neural models with symbolic static analysis for detecting memory leaks in C/C++ programs. Augments traditional static analysis with neural reasoning to reduce false positives while maintaining recall.",
+      "key_results": {},
+      "relevance_notes": "Neuro-symbolic hybrid that augments rather than replaces SAST. Pattern: use neural models to reduce false positives from existing tools rather than building from scratch."
+    },
+    {
+      "id": "2604.00560",
+      "title": "Quantum-Safe Code Auditing: LLM-Assisted Static Analysis and Quantum-Aware Risk Scoring for Post-Quantum Cryptography Migration",
+      "url": "https://arxiv.org/abs/2604.00560",
+      "pdf": "https://arxiv.org/pdf/2604.00560",
+      "authors": ["Animesh Shaw"],
+      "submitted": "2026-04-01",
+      "tier": 2,
+      "categories": ["sast", "traditional_security_assessment"],
+      "abstract": "Combines regex-based detection of 15 quantum-vulnerable primitive classes with LLM-assisted contextual analysis and risk scoring using a Variational Quantum Eigensolver model. Tests across five open-source libraries yielded 71.98% precision, 100% recall, and F1 of 83.71% on 602 labeled instances. Released as open source with reproduction scripts.",
+      "key_results": {
+        "precision": 0.7198,
+        "recall": 1.0,
+        "f1": 0.8371,
+        "samples": 602
+      },
+      "relevance_notes": "Specialized use case (crypto migration) but demonstrates the pattern of regex detection + LLM contextual analysis. Applicable to any audit where you need to find specific API patterns and assess their risk in context."
+    },
+    {
+      "id": "2604.00079",
+      "title": "When Labels Are Scarce: A Systematic Mapping of Label-Efficient Code Vulnerability Detection",
+      "url": "https://arxiv.org/abs/2604.00079",
+      "pdf": "https://arxiv.org/pdf/2604.00079",
+      "authors": ["Noor Khalal", "Chakib Fettal", "Lazhar Labiod", "Mohamed Nadif"],
+      "submitted": "2026-03-31",
+      "tier": 2,
+      "categories": ["survey", "traditional_security_assessment"],
+      "abstract": "Survey mapping five paradigm families for label-efficient code vulnerability detection and the mechanisms they use. Connects mechanisms to token, graph, hybrid, and knowledge-based representations. Consolidates evaluation and reporting axes that limit comparison: label-budget specification, compute/cost assumptions, leakage, and granularity mismatches. Provides a Design Map and constraint-first Decision Guide for practical method selection.",
+      "key_results": {
+        "paradigm_families": 5,
+        "type": "survey"
+      },
+      "relevance_notes": "Meta-resource for choosing vuln detection approaches under labeling constraints. The Decision Guide is directly useful for practitioners. Covers the full spectrum from pre-trained models to LLM pipelines."
+    },
+    {
+      "id": "2603.27549",
+      "title": "Understanding NPM Malicious Package Detection: A Benchmark-Driven Empirical Analysis",
+      "url": "https://arxiv.org/abs/2603.27549",
+      "pdf": "https://arxiv.org/pdf/2603.27549",
+      "authors": ["Wenbo Guo", "Zhongwen Chen", "Zhengzi Xu", "Chengwei Liu", "Ming Kang", "Shiwen Song", "Chengyue Liu", "Yijia Xu", "Weisong Sun", "Yang Liu"],
+      "submitted": "2026-03-29",
+      "tier": 3,
+      "categories": ["sca", "supply_chain"],
+      "abstract": "Built dataset of 6,420 malicious and 7,288 benign NPM packages annotated with 11 behavior categories and 8 evasion techniques. Evaluated 8 tools across 13 variants. GuardDog achieves 93.32% F1. Key finding: behavioral chains (collect env vars -> serialize -> exfiltrate) better identify malicious intent than isolated API calls. Most malware requires no evasion due to lacking mandatory pre-publication scanning. ML tool degradation stems from concept convergence not drift. Strategic tool combinations achieved 96.08% accuracy and 95.79% F1.",
+      "key_results": {
+        "malicious_packages": 6420,
+        "benign_packages": 7288,
+        "behavior_categories": 11,
+        "evasion_techniques": 8,
+        "tools_evaluated": 8,
+        "best_single_tool_f1": 0.9332,
+        "combined_accuracy": 0.9608,
+        "combined_f1": 0.9579
+      },
+      "relevance_notes": "Comprehensive SCA benchmark for NPM ecosystem. Key insight: behavioral chain analysis > isolated API detection. Tool combination strategy achieves near-perfect detection. Directly applicable to supply chain security tooling."
+    },
+    {
+      "id": "2604.01905",
+      "title": "From Component Manipulation to System Compromise: Understanding and Detecting Malicious MCP Servers (Connor)",
+      "url": "https://arxiv.org/abs/2604.01905",
+      "pdf": "https://arxiv.org/pdf/2604.01905",
+      "authors": ["Yiheng Huang", "Zhijia Zhao", "Bihuan Chen", "Susheng Wu", "Zhuotong Zhou", "Yiheng Cao", "Xin Hu", "Xin Peng"],
+      "submitted": "2026-04-02",
+      "tier": 3,
+      "categories": ["supply_chain", "sca", "traditional_security_assessment"],
+      "abstract": "Component-centric perspective for understanding and detecting malicious MCP servers. Built first component-centric PoC dataset of 114 malicious MCP servers. Evaluated across two MCP hosts and five LLMs. Found that component position shapes attack success rate and multi-component compositions often outperform single-component attacks. Proposes Connor: two-stage behavioral deviation detector with pre-execution analysis (malicious shell commands, function intent extraction) and step-wise in-execution analysis (behavioral trajectory tracing, deviation detection). F1-score of 94.6%, outperforming SOTA by 8.9% to 59.6%.",
+      "key_results": {
+        "f1": 0.946,
+        "improvement_over_sota_range": "8.9% to 59.6%",
+        "malicious_servers_in_dataset": 114,
+        "mcp_hosts_tested": 2,
+        "llms_tested": 5,
+        "real_world_detections": 2
+      },
+      "relevance_notes": "Critical for MCP ecosystem security. As agentic AI tools adopt MCP, detecting malicious tool servers becomes a supply chain problem analogous to malicious packages in npm/PyPI. Two-stage (pre-execution + in-execution) detection pattern is reusable."
+    },
+    {
+      "id": "2603.27067",
+      "title": "Detecting Protracted Vulnerabilities in Open Source Projects (DeeptraVul)",
+      "url": "https://arxiv.org/abs/2603.27067",
+      "pdf": "https://arxiv.org/pdf/2603.27067",
+      "authors": ["Arjun Sridharkumar", "Sara Al Hajj Ibrahim", "Jiayuan Zhou", "Yuliang Wang", "Safwat Hassan", "Ahmed E. Hassan", "Shurui Zhou"],
+      "submitted": "2026-03-28",
+      "tier": 3,
+      "categories": ["sca", "supply_chain", "traditional_security_assessment"],
+      "abstract": "Investigates protracted CVEs (PCVEs) that persist unresolved or undisclosed over extended timeframes. Created PCVE dataset and conducted qualitative analysis of delay causes. Four leading detection tools cover only 1,059 of 2,402 PCVEs (44%). DeeptraVul synthesizes development indicators and code features with LLM-based summarization, achieving 14% improved coverage overall and 90% coverage on specific PCVE subsets.",
+      "key_results": {
+        "pcves_in_dataset": 2402,
+        "existing_tool_coverage": 0.44,
+        "deeptravul_improvement": 0.14,
+        "best_subset_coverage": 0.90
+      },
+      "relevance_notes": "Addresses a critical gap: vulns that exist for long periods before disclosure/patching. LLM summarization of development signals to predict vulnerability presence. Complements SCA tools that only detect known/disclosed CVEs."
+    },
+    {
+      "id": "2603.25997",
+      "title": "A Large-scale Empirical Study on the Generalizability of Disclosed Java Library Vulnerability Exploits",
+      "url": "https://arxiv.org/abs/2603.25997",
+      "pdf": "https://arxiv.org/pdf/2603.25997",
+      "authors": ["Zirui Chen", "Qi Zhan", "Jiayuan Zhou", "Xing Hu", "Xin Xia", "Xiaohu Yang"],
+      "submitted": "2026-03-27",
+      "tier": 3,
+      "categories": ["sca", "supply_chain"],
+      "abstract": "Assembled dataset of 259 exploits from 128 Java libraries across 28,000+ versions. Unmodified exploits achieve 83.0% recall and 99.3% precision in identifying affected versions, outperforming existing vulnerability assessment tools. Failures stem from compatibility issues during library evolution. Manual adaptation across ~1,900 versions identified ten exploit update strategies, improving overall recall to 96.1%.",
+      "key_results": {
+        "exploits": 259,
+        "libraries": 128,
+        "versions": 28000,
+        "unmodified_recall": 0.83,
+        "unmodified_precision": 0.993,
+        "adapted_recall": 0.961,
+        "update_strategies": 10
+      },
+      "relevance_notes": "Demonstrates SCA tools underlabel affected versions. Exploit-based version identification outperforms existing tools. The ten exploit update strategies could be automated with LLMs to create agentic SCA tools that verify actual exploitability across versions."
+    },
+    {
+      "id": "2604.01131",
+      "title": "Obfuscating Code Vulnerabilities against Static Analysis in JavaScript Code",
+      "url": "https://arxiv.org/abs/2604.01131",
+      "pdf": "https://arxiv.org/pdf/2604.01131",
+      "authors": ["Francesco Pagano", "Lorenzo Pisu", "Leonardo Regano", "Davide Maiorca", "Alessio Merlo", "Giorgio Giacinto"],
+      "submitted": "2026-04-01",
+      "tier": 3,
+      "categories": ["sast", "sca", "supply_chain"],
+      "abstract": "Empirically quantifies impact of JavaScript obfuscation on SAST tools in a supply-chain threat model. Introduces Vulnerability Detection Loss (VDL) metric. Tested 16 OWASP vulnerable apps + 260 in-the-wild GitHub projects with 8 obfuscation techniques against Njsscan and Bearer. Even single obfuscation technique suppresses most SAST findings including high-severity issues. Stacking techniques yields near-total evasion with VDL approaching 100%. Current JavaScript SAST is fundamentally not robust against commonplace obfuscations.",
+      "key_results": {
+        "owasp_apps": 16,
+        "github_projects": 260,
+        "obfuscation_techniques": 8,
+        "sast_tools_tested": 2,
+        "stacked_vdl": "approaching 100%"
+      },
+      "relevance_notes": "Critical finding for SCA/supply chain: SAST tools used in CI/CD are trivially evaded by obfuscation. Clean scan reports on obfuscated code are meaningless. Motivates need for behavioral analysis (see NPM paper #19) and runtime/DAST approaches."
+    },
+    {
+      "id": "2604.01052",
+      "title": "VibeGuard: A Security Gate Framework for AI-Generated Code",
+      "url": "https://arxiv.org/abs/2604.01052",
+      "pdf": "https://arxiv.org/pdf/2604.01052",
+      "authors": ["Ying Xie"],
+      "submitted": "2026-04-01",
+      "tier": 3,
+      "categories": ["supply_chain", "sca"],
+      "abstract": "Pre-publish security gate targeting five blind spots in AI-generated code: artifact hygiene, packaging-configuration drift, source-map exposure, hardcoded secrets, and supply-chain risk. Motivated by Anthropic Claude Code's 59.8MB source map leak exposing 512K lines of proprietary TypeScript. Tested on 8 synthetic projects: 100% recall, 89.47% precision (F1 = 94.44%), correct pass/fail gate decisions on all 8 projects across three policy levels.",
+      "key_results": {
+        "recall": 1.0,
+        "precision": 0.8947,
+        "f1": 0.9444,
+        "projects_tested": 8,
+        "blind_spots_covered": 5
+      },
+      "relevance_notes": "Addresses AI-generated code supply chain risks specifically. Five categories of blind spots not covered by traditional SAST/SCA. Pre-publish gate pattern is deployable in CI/CD pipelines."
+    },
+    {
+      "id": "2603.27204",
+      "title": "Elementary, My Dear Watson: Detecting Malicious Skills via Neuro-Symbolic Reasoning across Heterogeneous Artifacts",
+      "url": "https://arxiv.org/abs/2603.27204",
+      "pdf": "https://arxiv.org/pdf/2603.27204",
+      "authors": ["Shenao Wang", "Junjie He", "Yanjie Zhao", "Yayi Wang", "Kan Yu", "Haoyu Wang"],
+      "submitted": "2026-03-28",
+      "tier": 3,
+      "categories": ["supply_chain", "neuro_symbolic", "traditional_security_assessment"],
+      "abstract": "Neuro-symbolic reasoning approach for detecting malicious skills (voice assistant apps) by analyzing heterogeneous artifacts including code, descriptions, and permissions. Combines neural understanding with symbolic rules for cross-artifact consistency checking.",
+      "key_results": {},
+      "relevance_notes": "Neuro-symbolic cross-artifact analysis pattern. Applicable beyond voice assistants to any component that has code + metadata + declared permissions (npm packages, browser extensions, MCP servers)."
+    },
+    {
+      "id": "2604.01759",
+      "title": "Fuzzing REST APIs in Industry: Necessary Features and Open Problems",
+      "url": "https://arxiv.org/abs/2604.01759",
+      "pdf": "https://arxiv.org/pdf/2604.01759",
+      "authors": ["Andrea Arcuri", "Alexander Poth", "Olsi Rrjolli", "Philip Garrett", "Juan P. Galeotti"],
+      "submitted": "2026-04-02",
+      "tier": 4,
+      "categories": ["dast", "fuzzing"],
+      "abstract": "Industrial perspective on REST API fuzzing features and open problems. Identifies necessary capabilities for production API security testing and gaps in current tooling.",
+      "key_results": {},
+      "relevance_notes": "Industry requirements paper for API DAST. Useful for understanding what practitioners need from automated API security testing tools."
+    },
+    {
+      "id": "2604.00702",
+      "title": "Enhancing REST API Fuzzing with Access Policy Violation Checks and Injection Attacks",
+      "url": "https://arxiv.org/abs/2604.00702",
+      "pdf": "https://arxiv.org/pdf/2604.00702",
+      "authors": ["Omur Sahin", "Man Zhang", "Andrea Arcuri"],
+      "submitted": "2026-04-01",
+      "tier": 4,
+      "categories": ["dast", "fuzzing"],
+      "abstract": "Extends REST API fuzzing with access control policy violation detection and injection attack payloads. Combines authorization testing with traditional input fuzzing.",
+      "key_results": {},
+      "relevance_notes": "Combines DAST fuzzing with authorization testing — addresses a gap where most fuzzers test for crashes but miss auth/access control issues."
+    },
+    {
+      "id": "2603.28998",
+      "title": "Design Principles for SOC-bench: Evaluating Security Operation Capabilities of Multi-agent AI Systems",
+      "url": "https://arxiv.org/abs/2603.28998",
+      "pdf": "https://arxiv.org/pdf/2603.28998",
+      "authors": ["Yicheng Cai", "Mitchell John DeStefano", "Guodong Dong", "Pulkit Handa", "Peng Liu", "Tejas Singhal", "Peiyu Tseng", "Winston Jen White"],
+      "submitted": "2026-03-30",
+      "tier": 5,
+      "categories": ["benchmark", "multi_agent", "traditional_security_assessment"],
+      "abstract": "First systematic benchmark for coordinated multi-task blue team AI. Existing blue team benchmarks focus on single tasks; this proposes SOC-bench design principles covering five blue team tasks in the context of large-scale ransomware attack incident response. Addresses the gap where existing benchmarks only evaluate red team capabilities of multi-agent AI systems.",
+      "key_results": {
+        "blue_team_tasks": 5,
+        "type": "benchmark design"
+      },
+      "relevance_notes": "First blue team benchmark for multi-agent AI. Critical for evaluating agentic SOC automation. The five-task ransomware response scenario provides a concrete evaluation framework."
+    }
+  ],
+  "gaps_identified": [
+    {
+      "category": "sbom",
+      "description": "No papers in this batch directly address using foundation models or agentic systems for SBOM generation, validation, or analysis. Closest adjacent work: NPM malicious package detection (2603.27549) and Java library version analysis (2603.25997).",
+      "opportunity": "Agentic SBOM generation/validation is an open research area. Could combine SCA dependency graph tools with LLM-based license analysis, version compatibility checking, and vulnerability correlation."
+    },
+    {
+      "category": "dast_with_llm",
+      "description": "While agentic fuzzing papers exist (Gentoo, GONDAR, Red-MIRROR), there are no papers on using LLMs to enhance traditional DAST scanners (Burp, ZAP) via intelligent crawling, context-aware payload generation, or automated finding triage.",
+      "opportunity": "LLM-augmented DAST scanner that uses page context and application understanding to generate more targeted payloads."
+    },
+    {
+      "category": "vendor_assessment",
+      "description": "No papers address using foundation models for vendor security assessment, questionnaire automation, or third-party risk scoring beyond what SCA tools provide.",
+      "opportunity": "Agentic vendor risk assessment combining SBOM analysis, CVE correlation, and automated security questionnaire evaluation."
+    }
+  ],
+  "cross_references": {
+    "agentic_architecture_patterns": [
+      {"pattern": "multi-agent with shared memory", "papers": ["2603.26270", "2603.27127"]},
+      {"pattern": "exploration + exploitation agent pair", "papers": ["2604.01645", "2604.00704"]},
+      {"pattern": "RAG for domain knowledge injection", "papers": ["2603.27127", "2603.28128", "2603.25930"]},
+      {"pattern": "LLM-as-judge validation", "papers": ["2604.01977"]},
+      {"pattern": "iterative refinement with feedback", "papers": ["2604.00704", "2604.01977", "2604.01645"]},
+      {"pattern": "neuro-symbolic hybrid", "papers": ["2603.27224", "2603.27204", "2603.28128"]}
+    ],
+    "key_findings": [
+      {"finding": "Data quality and balancing > model scale for vuln detection", "papers": ["2604.00112"]},
+      {"finding": "Behavioral chains > isolated API calls for malware detection", "papers": ["2603.27549"]},
+      {"finding": "SAST tools trivially evaded by obfuscation", "papers": ["2604.01131"]},
+      {"finding": "LLM vuln detection scores vary 31+ points by stakeholder perspective", "papers": ["2604.01637"]},
+      {"finding": "Agent-generated fuzz generators eliminate need for coverage guidance", "papers": ["2604.01442"]},
+      {"finding": "SCA tools underlabel affected versions vs exploit-based verification", "papers": ["2603.25997"]}
+    ]
+  }
+}
